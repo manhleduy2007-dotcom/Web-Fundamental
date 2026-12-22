@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tiệm Góc Bàn</title>
+  <link rel="icon" href="/images/coc.svg">
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/app.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Tiệm Góc Bàn</h1>
+    <form id="search-form" role="search">
+      <label class="sr-only" for="q">Tìm sản phẩm</label>
+      <input id="q" name="q" type="search" maxlength="100" placeholder="Tìm sản phẩm, ví dụ: đèn">
+      <button type="submit">Tìm</button>
+    </form>
+  </header>
+
+  <main>
+    <section aria-labelledby="products-title">
+      <h2 id="products-title">Sản phẩm</h2>
+      <p id="result-info" aria-live="polite"></p>
+      <ul id="products"></ul>
+    </section>
+
+    <aside>
+      <section>
+        <h2>Đặt hàng</h2>
+        <form id="order-form" class="stack">
+          <label>Sản phẩm
+            <select name="productId" required></select>
+          </label>
+          <label>Số lượng
+            <input name="quantity" type="number" min="1" value="1" required>
+          </label>
+          <label>Tên người mua
+            <input name="customerName" maxlength="50" required>
+          </label>
+          <button type="submit">Đặt hàng</button>
+          <p id="order-status" role="status"></p>
+        </form>
+      </section>
+
+      <section>
+        <h2>Đơn đã đặt</h2>
+        <ol id="orders"></ol>
+      </section>
+
+      <section>
+        <h2>Góp ý</h2>
+        <form class="stack" action="/feedback" method="post">
+          <label>Nội dung
+            <textarea name="message" rows="3" maxlength="500" required></textarea>
+          </label>
+          <button type="submit">Gửi góp ý</button>
+        </form>
+      </section>
+    </aside>
+  </main>
+</body>
+</html>
