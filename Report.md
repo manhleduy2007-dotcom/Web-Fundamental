@@ -50,3 +50,23 @@
   ![alt text](image-2.png)
   (IP của trang là dòng Address nằm ở cuối cùng)
   - Sau khi có địa chỉ IP, trình duyệt chưa nhận được nội dung website vì DNS chỉ trả về địa chỉ IP của tên miền. Muốn có nội dung website, trình duyệt phải dùng IP đó tới server rồi xin trang. 
+
+
+**3. Mô tả flow cơ bản khi truy cập một URL HTTP: xác định địa chỉ đích, thiết lập kết nối, gửi request và nhận response. Khi dùng tên miền, DNS tham gia ở bước nào? Nếu nhập trực tiếp IP trong LAN thì khác gì?**
+
+**Flow cơ bản khi truy cập 1 URL HTTP:**
+
+**B1:** HTTP là giao thức request - response, khi nhập 1 url vào thì trình duyệt sẽ tự hỏi DNS xem tên miền này có tồn tại ko (Nếu ko thì dừng luôn, trình duyệt sẽ báo là ko tìm thấy trang, nếu có thì sẽ chạy tiếp). (DNS chỉ biết tên miền chứ ko xem được những phần sau của url. Ví dụ http://facebook.com/abc trình duyệt hỏi DNS phần facebook.com còn /abc thì có tồn tại hay ko là do sever trả lời). 
+
+**B2:** DNS chuyển tên miền thành địa chỉ IP sau đó trình duyệt dùng IP đấy để kết nối tới server, rồi sau đấy sẽ gửi request.
+
+**B3**: Trình duyệt gửi request cho sever trong đó có method và path. (ví dụ `GET /`, `GET` làm gì (method) , `/` với cái gì (path) => nó đưa về trang chủ của web) cùng với Host thì sẽ cho biết muốn vào trang web nào.  
+
+**B4:** Khi Sever gửi response, trình duyệt đọc HTML từ response đấy và vẽ thành trang web.  
+
+**Nhập trực tiếp IP vào LAN :** 
+
+* **LAN** là mạng nội bộ, các máy sử dụng chung Wifi trong nhà thì mỗi máy sẽ có 1 IP riêng, thường sẽ có dạng là `192.168.x.x`. Khi nhập trực tiếp địa chỉ IP của một máy trong LAN thì nó có địa chỉ sẵn r ko cần DNS nữa còn các bước còn lại nó vẫn như nhau, nó vẫn theo 1 flow cơ bản của 1 url http đã nêu như ở trên. 
+
+
+
