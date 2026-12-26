@@ -2,7 +2,7 @@
 
 ## Target 1: URL, DNS và đường đi tới server 
 
-**1. Tách URL cụ thể thành scheme, host, port, path và queury string** 
+**1. Tách URL cụ thể thành scheme, host, port, path và queury string. Những phần này dùng ở bước nào khi truy cập trang** 
 
 *  Đầu tiên là tách phần URL: 
 
@@ -38,3 +38,15 @@
   ![alt text](image.png)
   ![alt text](image-1.png)
   
+
+**2. DNS giải quyết việc gì? Sau khi có địa chỉ IP, trình duyệt đã nhận được nội dung website chưa? Vì sao?** 
+
+
+* Định nghĩa DNS: 
+  - Các máy trên internet tìm nhau bằng địa chỉ IP (ví dụ như dãy số kiểu `57.144.64.1`, con người thì khó nhớ số nên sẽ dùng tên miền cho dễ nhớ như `facebook.com`). 
+  => Nên cần có 1 thứ đổi tên miền thành địa chỉ IP gọi là `DNS` (Domain Name System, hệ thống tên miền). 
+
+* Sử dụng lệnh `nslookup tên miền.com` 
+  ![alt text](image-2.png)
+  (IP của trang là dòng Address nằm ở cuối cùng)
+  - Sau khi có địa chỉ IP, trình duyệt chưa nhận được nội dung website vì DNS chỉ trả về địa chỉ IP của tên miền. Muốn có nội dung website, trình duyệt phải dùng IP đó tới server rồi xin trang. 
