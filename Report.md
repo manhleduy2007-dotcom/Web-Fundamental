@@ -81,3 +81,17 @@
 Khi truy cập trực tiếp bằng địa chỉ IP có thể ko cho ra đúng website như khi dùng tên miền vì 1 địa chỉ IP có thể bao gồm nhiều website khác nhau. Việc thuê máy chủ có thể tốn thêm tiền nên nhiều trang thường dùng chung. 
 * Khi gõ tên miền, trình duyệt gửi kèm dòng `Host` là tên miền đó (ví dụ `Host: facebook.com`), nên server biết cần trả về website nào.
 * Khi gõ IP, dòng `Host` chỉ là địa chỉ IP (ví dụ `Host: 192.168.x.x`), không có tên website, nên server không biết chọn trang nào và sẽ trả về trang mặc định hoặc báo lỗi.
+
+**5. Nếu trình duyệt báo không tìm thấy tên miền và nếu website trả về 404, hai lỗi này xảy ra ở hai giai đoạn nào khác nhau?**
+
+| | Không tìm thấy tên miền | Lỗi 404 |
+| --- | --- | --- |
+| Xảy ra ở bước | B1: Xác định địa chỉ đích | B4: Nhận response |
+| Ai báo lỗi | Trình duyệt | Server |
+| Đã kết nối tới server chưa | Chưa | Rồi |
+| Nguyên nhân | DNS không tìm ra IP của tên miền | Server không có tài nguyên ở path được yêu cầu |
+
+* **Không tìm thấy tên miền:** DNS không trả về được địa chỉ IP, nên trình duyệt không biết kết nối tới đâu và dừng lại ngay. Chưa có request nào được gửi tới server.
+* **Lỗi 404:** DNS, kết nối và gửi request đều đã thành công. Server nhận được request nhưng không tìm thấy path đó, nên trả về response có status code 404. Vì vậy 404 chứng tỏ server vẫn đang chạy.
+
+![alt text](image-4.png)
