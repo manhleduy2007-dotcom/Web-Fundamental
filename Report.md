@@ -68,5 +68,16 @@
 
 * **LAN** là mạng nội bộ, các máy sử dụng chung Wifi trong nhà thì mỗi máy sẽ có 1 IP riêng, thường sẽ có dạng là `192.168.x.x`. Khi nhập trực tiếp địa chỉ IP của một máy trong LAN thì nó có địa chỉ sẵn r ko cần DNS nữa còn các bước còn lại nó vẫn như nhau, nó vẫn theo 1 flow cơ bản của 1 url http đã nêu như ở trên. 
 
+![alt text](image-3.png)
 
+**4. Domain, IP và port khác nhau thế nào? Vì sao truy cập trực tiếp bằng IP có thể không cho ra đúng website như khi dùng tên miền?**
 
+`Domain` (facebook.com) chính là tên dễ nhớ của website được DNS phần chuyển đổi từ địa chỉ IP -> sang tên miền giúp con người có thể dễ dàng ghi nhớ hơn.
+
+`IP` (192.168.1.1) là địa chỉ của một máy trên mạng vì thông thường trên internet các máy sẽ dựa vào địa chỉ IP để giao tiếp với nhau. 
+
+`Port` (3000, 443, 80) là số của chương trình trên máy đó, ví dụ là 1 web đấy nhưng nó sẽ lưu web và database PostgreSQL thì khi lưu trên cùng trên 1 địa chỉ IP, số port xuất hiện để phân biệt, biết rằng kết nối này dành cho chương trình nào. Hình dung port là các số phòng xong những người đang ở trong phòng đấy là những chương trình đang chạy. 
+
+Khi truy cập trực tiếp bằng địa chỉ IP có thể ko cho ra đúng website như khi dùng tên miền vì 1 địa chỉ IP có thể bao gồm nhiều website khác nhau. Việc thuê máy chủ có thể tốn thêm tiền nên nhiều trang thường dùng chung. 
+* Khi gõ tên miền, trình duyệt gửi kèm dòng `Host` là tên miền đó (ví dụ `Host: facebook.com`), nên server biết cần trả về website nào.
+* Khi gõ IP, dòng `Host` chỉ là địa chỉ IP (ví dụ `Host: 192.168.x.x`), không có tên website, nên server không biết chọn trang nào và sẽ trả về trang mặc định hoặc báo lỗi.
